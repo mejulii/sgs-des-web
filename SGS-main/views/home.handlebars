@@ -1,0 +1,15 @@
+<h1 class="h3 mb-1">Olá, {{usuarioLogado.nome}}</h1>
+<p class="text-muted mb-4">O que você deseja fazer?</p>
+
+<div class="row g-3">
+    {{#each menu}}
+    <div class="col-sm-6 col-lg-4">
+        <a href="{{href}}" class="card cartao-menu h-100 text-decoration-none text-dark">
+            <div class="card-body">
+                <h2 class="h5 card-title">{{texto}}</h2>
+                <p class="card-text text-muted mb-0">{{descricao}}</p>
+            </div>
+        </a>
+    </div>
+    {{/each}}
+</div>

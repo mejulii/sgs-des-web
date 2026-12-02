@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">{{recurso.plural}}</h1>
+    {{#if podeCriar}}
+    <a href="{{recurso.rota}}/cadastrar" class="btn btn-dark">Novo {{recurso.singular}}</a>
+    {{/if}}
+</div>
+
+{{#if erro}}
+<div class="alert alert-danger" role="alert">{{erro}}</div>
+{{/if}}
+
+<div class="card shadow-sm">
+    <div class="tabela-wrapper">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    {{#each cabecalhos}}
+                    <th scope="col">{{this}}</th>
+                    {{/each}}
+                    <th scope="col" class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each linhas}}
+                <tr>
+                    {{#each celulas}}
+                    <td>{{this}}</td>
+                    {{/each}}
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-2">
+                            {{#if ../podeEditar}}
+                            <a href="{{../recurso.rota}}/{{id}}/editar" class="btn btn-sm btn-outline-secondary">Editar</a>
+                            {{/if}}
+                            {{#if ../podeExcluir}}
+                            <form action="{{../recurso.rota}}/{{id}}/excluir" method="POST" onsubmit="return confirm('Deseja excluir este registro?')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                            </form>
+                            {{/if}}
+                        </div>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="99" class="text-center text-muted py-4">Nenhum registro cadastrado.</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <a href="/solicitacoes" class="d-inline-block mb-3">&larr; Voltar para solicitações</a>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-4">{{titulo}}</h1>
+
+                <form action="{{#if editando}}/solicitacoes/{{solicitacao.id}}/editar{{else}}/solicitacoes{{/if}}" method="POST">
+                    <div class="mb-3">
+                        <label for="titulo" class="form-label">Título</label>
+                        <input type="text" class="form-control" id="titulo" name="titulo" value="{{solicitacao.titulo}}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="descricao" class="form-label">Descrição</label>
+                        <textarea class="form-control" id="descricao" name="descricao" rows="4" required>{{solicitacao.descricao}}</textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="categoriaId" class="form-label">Categoria</label>
+                            <select class="form-select" id="categoriaId" name="categoriaId" required>
+                                <option value="">Selecione...</option>
+                                {{#each categorias}}
+                                <option value="{{id}}" {{#if selecionada}}selected{{/if}}>{{nome}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="prioridade" class="form-label">Prioridade</label>
+                            <select class="form-select" id="prioridade" name="prioridade" required>
+                                <option value="">Selecione...</option>
+                                <option value="baixa" {{#if prioridadeBaixa}}selected{{/if}}>Baixa</option>
+                                <option value="media" {{#if prioridadeMedia}}selected{{/if}}>Média</option>
+                                <option value="alta" {{#if prioridadeAlta}}selected{{/if}}>Alta</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="/solicitacoes" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-dark">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

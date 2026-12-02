@@ -1,0 +1,86 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Solicitações</h1>
+    {{#unless isAdmin}}
+    <a href="/solicitacoes/cadastrar" class="btn btn-dark">Nova solicitação</a>
+    {{/unless}}
+</div>
+
+{{#if isAdmin}}
+<form method="GET" action="/solicitacoes" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label for="busca" class="form-label">Buscar</label>
+            <input type="text" class="form-control" id="busca" name="busca" value="{{filtros.busca}}" placeholder="Título ou solicitante">
+        </div>
+        <div class="col-md-3">
+            <label for="status" class="form-label">Status</label>
+            <select class="form-select" id="status" name="status">
+                <option value="">Todos</option>
+                <option value="pendente" {{#ifEquals filtros.status "pendente"}}selected{{/ifEquals}}>Pendente</option>
+                <option value="aprovada" {{#ifEquals filtros.status "aprovada"}}selected{{/ifEquals}}>Aprovada</option>
+                <option value="rejeitada" {{#ifEquals filtros.status "rejeitada"}}selected{{/ifEquals}}>Rejeitada</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="prioridade" class="form-label">Prioridade</label>
+            <select class="form-select" id="prioridade" name="prioridade">
+                <option value="">Todas</option>
+                <option value="baixa" {{#ifEquals filtros.prioridade "baixa"}}selected{{/ifEquals}}>Baixa</option>
+                <option value="media" {{#ifEquals filtros.prioridade "media"}}selected{{/ifEquals}}>Média</option>
+                <option value="alta" {{#ifEquals filtros.prioridade "alta"}}selected{{/ifEquals}}>Alta</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-dark flex-fill">Filtrar</button>
+            {{#if filtrado}}
+            <a href="/solicitacoes" class="btn btn-outline-secondary">Limpar</a>
+            {{/if}}
+        </div>
+    </div>
+</form>
+{{/if}}
+
+<div class="card shadow-sm">
+    <div class="tabela-wrapper">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Título</th>
+                    {{#if isAdmin}}<th scope="col">Solicitante</th>{{/if}}
+                    <th scope="col">Categoria</th>
+                    <th scope="col">Prioridade</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each solicitacoes}}
+                <tr>
+                    <td>{{titulo}}</td>
+                    {{#if ../isAdmin}}<td>{{Usuario.nome}}</td>{{/if}}
+                    <td>{{#if Categoria}}{{Categoria.nome}}{{else}}-{{/if}}</td>
+                    <td class="text-capitalize">{{prioridade}}</td>
+                    <td><span class="badge bg-{{classeDoStatus status}}">{{status}}</span></td>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-2">
+                            <a href="/solicitacoes/{{id}}/acompanhar" class="btn btn-sm btn-outline-dark">Acompanhar</a>
+                            {{#if podeEditar}}
+                            <a href="/solicitacoes/{{id}}/editar" class="btn btn-sm btn-outline-secondary">Editar</a>
+                            {{/if}}
+                            {{#if podeExcluir}}
+                            <form action="/solicitacoes/{{id}}/excluir" method="POST" onsubmit="return confirm('Deseja excluir esta solicitação?')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                            </form>
+                            {{/if}}
+                        </div>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="99" class="text-center text-muted py-4">Nenhuma solicitação encontrada.</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</div>

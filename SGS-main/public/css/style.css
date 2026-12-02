@@ -1,0 +1,22 @@
+body {
+    min-height: 100vh;
+}
+
+.tabela-wrapper {
+    overflow-x: auto;
+}
+
+.cartao-menu {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cartao-menu:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.historico-item {
+    border-left: 3px solid #0d6efd;
+    padding-left: 1rem;
+    margin-bottom: 1rem;
+}

@@ -1,0 +1,45 @@
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <a href="{{recurso.rota}}" class="d-inline-block mb-3">&larr; Voltar para {{recurso.plural}}</a>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-4">{{titulo}}</h1>
+
+                {{#if erro}}
+                <div class="alert alert-danger" role="alert">{{erro}}</div>
+                {{/if}}
+
+                <form action="{{acaoDoFormulario}}" method="POST">
+                    {{#each campos}}
+                    <div class="mb-3">
+                        <label for="campo-{{nome}}" class="form-label">{{rotulo}}</label>
+
+                        {{#if ehSelect}}
+                        <select class="form-select" id="campo-{{nome}}" name="{{nome}}" {{#if obrigatorio}}required{{/if}}>
+                            <option value="">{{#if obrigatorio}}Selecione...{{else}}Nenhum{{/if}}</option>
+                            {{#each opcoes}}
+                            <option value="{{valor}}" {{#if selecionado}}selected{{/if}}>{{texto}}</option>
+                            {{/each}}
+                        </select>
+                        {{else if ehTextarea}}
+                        <textarea class="form-control" id="campo-{{nome}}" name="{{nome}}" rows="4" {{#if obrigatorio}}required{{/if}}>{{valor}}</textarea>
+                        {{else}}
+                        <input type="{{tipoInput}}" class="form-control" id="campo-{{nome}}" name="{{nome}}" value="{{valor}}" {{#if obrigatorio}}required{{/if}}>
+                        {{/if}}
+
+                        {{#if ajuda}}
+                        <div class="form-text">{{ajuda}}</div>
+                        {{/if}}
+                    </div>
+                    {{/each}}
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{recurso.rota}}" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-dark">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,34 @@
+<h1 class="h3 mb-3">Aprovação de solicitações</h1>
+
+<div class="card shadow-sm">
+    <div class="tabela-wrapper">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Título</th>
+                    <th scope="col">Solicitante</th>
+                    <th scope="col">Categoria</th>
+                    <th scope="col">Prioridade</th>
+                    <th scope="col" class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each solicitacoes}}
+                <tr>
+                    <td>{{titulo}}</td>
+                    <td>{{Usuario.nome}}</td>
+                    <td>{{#if Categoria}}{{Categoria.nome}}{{else}}-{{/if}}</td>
+                    <td class="text-capitalize">{{prioridade}}</td>
+                    <td class="text-end">
+                        <a href="/solicitacoes/{{id}}/acompanhar" class="btn btn-sm btn-dark">Analisar</a>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">Nenhuma solicitação pendente.</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</div>
